@@ -145,35 +145,60 @@ function initLinksAtivos() {
 
 // ========= DOWNLOAD DEMONSTRATIVO =========
 function initDemoDownloads() {
-  // Clicks nos botões de download mostram aviso demonstrativo
-  const downloadBtns = document.querySelectorAll('.baixar-atestado');
-  downloadBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      // Aviso demonstrativo
-      const confirmed = confirm(
-        '⚠️ DOWNLOAD DEMONSTRATIVO — PROTÓTIPO ACADÊMICO\n\n' +
-        'Este é um documento fictício para fins acadêmicos.\n' +
-        'Não possui validade médica.\n\n' +
-        'Continuar?'
-      );
-      if (confirmed) {
-        // Simular download com link temporário
-        const dummyUrl = 'data:application/pdf;base64,JVBERi0xLjQKJeLjz9MNCjEgMCBvYmoKPDwvVHlwZS9DYXRhbG9nL1BhZ2VzIDIgMCBSCj4+CmVuZG9iago1IDAgb2JqCjw8L1R5cGUvUGFnZXMvQ291bnQgMiAwUj4+Ci9DbGFzczw8L0YyIDAgUj4+Ci9QYWdlcyAyIDAgUj4+CmVuZG9iago2IDAgb2JqCjw8L1R5cGUvTGluZWpzeS9QYXJlbnQgNCAwUj4+Ci9NZWRpYUJveCBbMCAwIDYxIDEwMCBaCj4+Ci9DYXJyZW50Qm94IFswIDAgNjEgMTkyXQovRmlsdGVyIHN0YXRlCj4+CmVuZG9iago3IDAgb2JqCjw8L1N0cmVhbXMvSGVsdmV0aWNhMCBSZXF1aXJlZEJveAp3aGVuKClPQk5PVCBlbnYyIl0KPDxTY2VuZCAvQ2tkT3QxMzUgL0tpb3dKb2luRGV0Y' +
-        'xMjcuMC4wLjE2IDEpMS0xNzhgJyBLYXJdJywgQmFzZVdpdGggRW5hbHl6ZWQgQXVnZWQgU3RhdHVzIC0gU3RydWN0IFNvZnR3YXJlIGRpcmVjdG9yeSAt IE1hY09zIGVudHJ5ICd0aW1lJykKPi9laWdodGVyPiAKPj4KZW5kb2JqCjUgMCBvYmoKPDwvVHlwZS9QYWdlcyAyIDAgUj4+Ci9Db2xvclNwYWNlL1N1YnRvcgovRmlsdGVyCi91bmtcbiAKPj4KPj4KZW5kb2JqCjUwIDAgb2JqCjw8L1R5cGUvUGFnZXMvU3VtAZWwc3S2V5Ci9Db250ZW50cyBDUkdCcm93cyAhPj5lbmRvYmoKMyAwIG9iago8PC9UeXBlL0NvdW50MTIgMiAwUj4+Ci9QYWdlcyAzIDAgUj4+Ci9Db2xvclNwYWNlL0xlbmd0aCAyNTY2NgolJUVPRgo+PiAvS2lkcyBbNCA1XQovTWVkaWFSb2QgWzQgMV0KL01lcmxpYmxlcyB1bmRlZmltZW5jZHgzMzcuMzYyCj4+Pi9GVGo+IAo'
-        const a = document.createElement('a');
-        a.href = dummyUrl;
-        a.download = 'receita-demo.pdf';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        alert('Download iniciado (dados fictuais). Documento identificado como: PROTÓTIPO ACADÊMICO — SEM VALIDADE MÉDICA');
-      }
+  const modal = document.getElementById('download-atestado');
+  const codeInputs = [...(modal?.querySelectorAll('.access-code input') || [])];
+  const confirmBtn = modal?.querySelector('.download-confirm');
+
+  function closeModal() {
+    modal?.classList.remove('open');
+    modal?.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function openModal() {
+    modal?.classList.add('open');
+    modal?.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    codeInputs.forEach((input) => { input.value = ''; });
+    codeInputs[0]?.focus();
+  }
+
+  document.querySelectorAll('.baixar-atestado').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openModal();
     });
   });
 
-  document.querySelectorAll('[data-download-demo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+  codeInputs.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/\D/g, '').slice(-1);
+      if (input.value) codeInputs[index + 1]?.focus();
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Backspace' && !input.value) codeInputs[index - 1]?.focus();
+    });
+    input.addEventListener('paste', (event) => {
+      const digits = event.clipboardData?.getData('text').replace(/\D/g, '').slice(0, 4);
+      if (!digits) return;
+      event.preventDefault();
+      digits.split('').forEach((digit, offset) => { if (codeInputs[offset]) codeInputs[offset].value = digit; });
+      codeInputs[Math.min(digits.length, 3)]?.focus();
+    });
+  });
+
+  modal?.querySelector('.download-close')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+  confirmBtn?.addEventListener('click', closeModal);
+  modal?.querySelector('.download-resend')?.addEventListener('click', (event) => {
+    event.currentTarget.textContent = 'Reenvio indisponível neste protótipo';
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal?.classList.contains('open')) closeModal();
+  });
+
+  document.querySelectorAll('[data-download-demo]').forEach((button) => {
+    button.addEventListener('click', () => {
       const howToModal = document.getElementById('howto-atestado');
       howToModal?.classList.remove('open');
       howToModal?.setAttribute('aria-hidden', 'true');
@@ -269,24 +294,28 @@ function initModalDocs() {
   const modal = document.getElementById('modal-docs');
   const closeBtn = modal ? modal.querySelector('.modal-close') : null;
   const voltarBtn = modal ? modal.querySelector('.modal-btn-voltar') : null;
+  let lastTrigger = null;
 
   if (!btn || !modal) return;
 
-  function openModal() {
+  function openModal(trigger) {
+    lastTrigger = trigger || document.activeElement;
     modal.setAttribute('aria-hidden', 'false');
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
   }
 
   function closeModal() {
     modal.setAttribute('aria-hidden', 'true');
     modal.classList.remove('open');
     document.body.style.overflow = '';
+    lastTrigger?.focus();
   }
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    openModal();
+    openModal(btn);
   });
 
   document.querySelectorAll('[data-open-docs]').forEach((link) => {
@@ -294,7 +323,7 @@ function initModalDocs() {
       e.preventDefault();
       e.stopPropagation();
       closeSidebarForDocs();
-      openModal();
+      openModal(link);
     });
   });
 
