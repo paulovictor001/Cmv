@@ -1,0 +1,153 @@
+*{
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+  font-family: "Onest", sans-serif;
+  font-style: normal;
+}
+.onest-uniquifier {
+  font-family: "Onest", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: weight;
+  font-style: normal;
+}
+
+body,html{
+  height: 100%;
+}
+
+.container{
+  box-shadow: 0px 0px 4px 1px #f8e0e7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header{
+  display: flex;
+  justify-content: start;
+  background-color: #F9F3FF;
+  padding: 10px 20px 1px 10px;
+  width: 100%;
+  height: 60px;
+  -webkit-box-align: center;
+  align-items: center;
+  z-index: 998;
+  -webkit-box-pack: justify;
+}
+
+.top-content{
+  background-color: #F9F3FF;
+  padding: 0px 16px 20px;
+  width: 100%;
+}
+.duvidas > p{
+  font-size: 12px;
+  margin-top: 16px;
+}
+.duvidas > div{
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.container{
+  width: 520px;
+  margin: auto;
+}
+
+.codigo-content{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 8px 13px;
+  background-color: white;
+  border-radius: 3px;
+  border: 0.1px solid #d3d3d370;
+}
+.codigo{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.codigo > p{
+  font-size: 11px;
+  color: #747474;
+}
+.codigo > div{
+  font-size: 18px;
+  color: #3d0e6b;
+  font-weight: 700;
+  font-family: "Roboto Mono";
+}
+
+.bt-docs{
+  border: 0px;
+  background-color: #F3E7FF;
+  width: 268px;
+  text-align: center;
+  border-radius: 20px;
+  font-size: 11px;
+  color: #3d0e6b;
+  font-weight: 700;
+  cursor: pointer;
+}
+.links{
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.links > a{
+  padding: 15px 16px;
+  text-decoration: none;
+  font-size: 14px;
+  font-family: Onest;
+  font-weight: 700;
+}
+
+.content{
+  margin: 45px 20px 0px;
+  font-size: 14px;
+  font-family: Onest;
+  margin-bottom: 160px;
+}
+
+.content > div{
+  display: flex;
+  flex-direction: column;
+  -webkit-box-pack: center;
+  justify-content: center;
+  min-height: 32px;
+}
+
+.content  h3{
+  font-weight: 700;
+  font-family: Onest;
+  font-size: 14px;
+}
+
+.content p{
+  margin-top: 8px;
+  color: #535154;
+  line-height: 20px;
+}
+
+.observacao{
+  margin: 18px 0px;
+}
+
+.bt-download{
+  width: 460px;
+  height: 58px;
+  padding: 21px 20px;
+  background-color:#3d0e6b;
+  font-family: Onest;
+  color: white;
+  font-weight: 700;
+  font-family: Onest;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 120%;
+  border: 0px;
+  border-radius: 40px;
+}
