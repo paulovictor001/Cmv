@@ -189,7 +189,18 @@ function initDemoDownloads() {
 
   modal?.querySelector('.download-close')?.addEventListener('click', closeModal);
   modal?.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
-  confirmBtn?.addEventListener('click', closeModal);
+  confirmBtn?.addEventListener('click', () => {
+    const code = codeInputs.map((input) => input.value).join('');
+    if (!code) return;
+
+    const downloadLink = document.createElement('a');
+    downloadLink.href = '../atestado%20tarcila%2004.12.pdf';
+    downloadLink.download = 'atestado tarcila 04.12.pdf';
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+    closeModal();
+  });
   modal?.querySelector('.download-resend')?.addEventListener('click', (event) => {
     event.currentTarget.textContent = 'Reenvio indisponível neste protótipo';
   });
