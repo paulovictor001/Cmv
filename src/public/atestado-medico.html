@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mevo</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+      <header>
+        <button class="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <a href="#" class="logo-link" aria-label="Mevo">
+          <img src="../assets/logo-mevo.svg" alt="Mevo" width="60" height="13">
+        </a>
+      </header>
+
+      <!-- Overlay do menu lateral -->
+      <div class="overlay-mobile" aria-hidden="true"></div>
+
+      <!-- Menu lateral -->
+      <aside class="atesto-sidebar" aria-label="Menu principal">
+        <div class="sidebar-header">
+          <h2>Receita Digital</h2>
+          <button class="sidebar-close" aria-label="Fechar menu">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.5" stroke="#3D0E6B" stroke-width="1.5"/><path d="m6.8 6.8 4.4 4.4m0-4.4-4.4 4.4" stroke="#3D0E6B" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <section class="sidebar-section">
+            <ul class="sidebar-list">
+              <li><a href="prescricao.html" class="sidebar-link"><svg class="sidebar-icon" viewBox="0 0 34 32" fill="none" aria-hidden="true"><path d="M29.06 26.84a2.94 2.94 0 1 0 0-5.88 2.94 2.94 0 0 0 0 5.88Z" fill="#D9C9ED"/><path fill-rule="evenodd" clip-rule="evenodd" d="M11.93.5a1.5 1.5 0 0 1 1.5 1.5v.47a5.325 5.325 0 0 1 3.825 5.09v4.973A8.385 8.385 0 0 1 10.4 20.76v3.126a4.5 4.5 0 1 0 9 0V13.94a5.58 5.58 0 0 1 11.16 0v5.78a4.442 4.442 0 0 1-1.5 8.62 4.44 4.44 0 0 1-1.5-8.62v-5.78a2.58 2.58 0 1 0-5.16 0v9.945a7.5 7.5 0 1 1-15 0V20.77a8.37 8.37 0 0 1-6.9-8.24V7.595a5.31 5.31 0 0 1 3.81-5.094V2a1.5 1.5 0 1 1 3 0v3.615a1.5 1.5 0 0 1-2.985.21 2.311 2.311 0 0 0-.825 1.77v4.935a5.37 5.37 0 0 0 5.37 5.37 5.385 5.385 0 0 0 5.385-5.372v-4.96a2.325 2.325 0 0 0-.836-1.773 1.5 1.5 0 0 1-2.99-.18V2a1.5 1.5 0 0 1 1.5-1.5Zm17.13 21.96a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" fill="#3D0E6B"/></svg><span>Dados da receita</span><svg class="sidebar-chevron" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="m2 1 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1)"/></svg></a></li>
+              <li><a href="https://www.mevo.com.br/farmacias-proximas" class="sidebar-link" target="_blank" rel="noopener"><svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.518 10a6.518 6.518 0 1 1-13.036 0 6.518 6.518 0 0 1 13.036 0Zm-3.79 0a2.727 2.727 0 1 1-5.455 0 2.727 2.727 0 0 1 5.454 0Z" fill="#8F6BC2"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10 6.91a3.09 3.09 0 1 0 0 6.18 3.09 3.09 0 0 0 0-6.18ZM8.727 10a1.273 1.273 0 1 1 2.546 0 1.273 1.273 0 0 1-2.546 0Z" fill="#3D0E6B"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10.91.91a.91.91 0 1 0-1.82 0v1.718A7.43 7.43 0 0 0 2.629 9.09H.909a.91.91 0 1 0 0 1.818h1.719a7.43 7.43 0 0 0 6.463 6.463v1.719a.91.91 0 1 0 1.818 0v-1.719a7.43 7.43 0 0 0 6.463-6.463h1.719a.91.91 0 1 0 0-1.818h-1.719a7.43 7.43 0 0 0-6.463-6.463V.909ZM4.39 10a5.61 5.61 0 0 1 11.22-.002V10a5.61 5.61 0 0 1-5.608 5.61H10A5.61 5.61 0 0 1 4.39 10Z" fill="#3D0E6B"/></svg><span>Farmácias Próximas</span><svg class="sidebar-chevron" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="m2 1 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1)"/></svg></a></li>
+              <li><a href="#" class="sidebar-link" data-open-docs><svg class="sidebar-icon" viewBox="0 0 34 32" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.65 3.5c-3.215 0-5.909 2.304-6.497 5.381a1.5 1.5 0 0 1-2.488.823A1.997 1.997 0 0 0 9.32 11.18v.17a1.502 1.502 0 0 1-1.672 1.49H7.61a4.108 4.108 0 0 0-4.11 4.11 4.108 4.108 0 0 0 4.11 4.11h4.87a1.5 1.5 0 0 1 0 3H7.61A7.108 7.108 0 0 1 .5 16.95a7.11 7.11 0 0 1 5.977-7.02 5 5 0 0 1 6.309-3.53 9.609 9.609 0 0 1 18.35 5.256A7.108 7.108 0 0 1 26.38 24.05h-5.121a1.5 1.5 0 0 1 0-3h5.12a4.108 4.108 0 0 0 2.266-7.537 1.5 1.5 0 0 1-.622-1.651A6.609 6.609 0 0 0 21.65 3.5ZM7.608 12.835h.002-.002Z" fill="#3D0E6B"/><path fill-rule="evenodd" clip-rule="evenodd" d="M11.94 24.94a1.5 1.5 0 0 1 2.12 0L17 27.88l2.947-2.941a1.5 1.5 0 1 1 2.12 2.122l-4.007 4a1.5 1.5 0 0 1-2.12 0l-4-4a1.5 1.5 0 0 1 0-2.122Z" fill="#D9C9ED"/><path fill-rule="evenodd" clip-rule="evenodd" d="M17 16.04a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-3 0v-12a1.5 1.5 0 0 1 1.5-1.5Z" fill="#D9C9ED"/></svg><span>Baixar documentos</span><svg class="sidebar-chevron" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="m2 1 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1)"/></svg></a></li>
+              <li><a href="#" class="sidebar-link"><svg class="sidebar-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M20.67 3.279 6.835 8.413a1.105 1.105 0 0 0-.712 1.033v4.815a1.164 1.164 0 0 0 .756 1.09l1.935.713a.727.727 0 0 0 .974-.683V10.61a1.106 1.106 0 0 1 .713-1.033l13.832-5.134-3.665-1.164Z" fill="#D9C9ED"/><path d="M31.01 5.97a4.48 4.48 0 0 0-1.803-1.295L17.571.312a4.364 4.364 0 0 0-3.026-.015L2.91 4.661A4.364 4.364 0 0 0 0 8.719v14.225a4.364 4.364 0 0 0 2.91 4.102l11.636 4.364c.236.083.48.146.727.189a1.295 1.295 0 0 0 1.6 0c.247-.043.49-.106.727-.19l11.636-4.363A4.364 4.364 0 0 0 32 22.944V8.72a4.363 4.363 0 0 0-.99-2.75ZM3.856 24.31a1.455 1.455 0 0 1-.946-1.367V8.72a1.455 1.455 0 0 1 .946-1.367L15.49 2.988a1.323 1.323 0 0 1 1.018 0l9.862 3.665-8.916 3.36a4.364 4.364 0 0 0-2.91 4.102v14.167l-10.69-3.97Zm24.29 0-10.69 3.971V14.115a1.454 1.454 0 0 1 .945-1.367l10.69-3.97v14.166a1.455 1.455 0 0 1-.945 1.367Z" fill="#3D0E6B"/></svg><span>Meus pedidos</span><svg class="sidebar-chevron" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="m2 1 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1)"/></svg></a></li>
+            </ul>
+          </section>
+          <section class="sidebar-section">
+            <h3 class="sidebar-section-title">Ajuda</h3>
+            <ul class="sidebar-list">
+              <li><a href="#" class="sidebar-link"><svg class="sidebar-icon" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.994 7.64a5.498 5.498 0 0 0-5.913 8.041 1.5 1.5 0 1 1-2.627 1.448 8.498 8.498 0 1 1 15.94-4.14 1.5 1.5 0 1 1-3 .014 5.498 5.498 0 0 0-4.4-5.363ZM9.591 22.608l4.578.83a9.314 9.314 0 0 0 3.384 0l.004-.002 4.564-.828a6.7 6.7 0 0 1 1.283-.115l-.01 1.5.021-1.5a6.899 6.899 0 0 1 6.796 6.898v1.43a2.68 2.68 0 0 1-2.68 2.679H4.18a2.68 2.68 0 0 1-2.68-2.68v-1.51a6.818 6.818 0 0 1 6.812-6.817c.43-.004.858.035 1.28.115Zm-1.273 1.385v1.5A3.818 3.818 0 0 0 4.5 29.31V30.5h22.711v-1.11a3.899 3.899 0 0 0-3.834-3.897 3.7 3.7 0 0 0-.705.064l-.01.002-4.564.828h-.003a12.316 12.316 0 0 1-4.468 0h-.003l-4.586-.83a3.619 3.619 0 0 0-.707-.064l-.013-1.5Z" fill="#3D0E6B"/><path d="M15.896 3.5A9.496 9.496 0 0 0 6.4 12.996a1.5 1.5 0 1 1-3 0 12.496 12.496 0 1 1 24.992.044 7.717 7.717 0 0 1-7.718 7.674h-2.38a1.5 1.5 0 0 1-.412-.057A1.99 1.99 0 0 1 16.76 21h-2a2 2 0 0 1 0-4h2c.615 0 1.165.278 1.532.714h2.381a4.718 4.718 0 0 0 4.718-4.754 9.496 9.496 0 0 0-9.496-9.46Z" fill="#D9C9ED"/></svg><span>Chat</span><svg class="sidebar-chevron" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="m2 1 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1)"/></svg></a></li>
+              <li><a href="#" class="sidebar-link"><svg class="sidebar-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 1.74194C4.99148 1.74194 1.74194 4.99148 1.74194 9C1.74194 13.0085 4.99148 16.2581 9 16.2581C13.0085 16.2581 16.2581 13.0085 16.2581 9C16.2581 4.99148 13.0085 1.74194 9 1.74194ZM0 9C0 4.02944 4.02944 0 9 0C13.9706 0 18 4.02944 18 9C18 13.9706 13.9706 18 9 18C4.02944 18 0 13.9706 0 9Z" fill="#3D0E6B"/><path d="M9.30871 5.83343C8.39739 5.64157 7.60074 6.32681 7.60074 7.20055C7.60074 7.64258 7.2424 8.00092 6.80037 8.00092C6.35834 8.00092 6 7.64258 6 7.20055C6 5.33234 7.70999 3.8623 9.63648 4.26661C10.7809 4.50224 11.697 5.41833 11.9327 6.56277C12.25 8.07482 11.4118 9.45084 10.1355 9.97369C9.94493 10.0526 9.79374 10.2641 9.79374 10.5301C9.79374 10.9721 9.43541 11.3304 8.99338 11.3304C8.55134 11.3304 8.19301 10.9721 8.19301 10.5301C8.19301 9.67583 8.68175 8.84169 9.52597 8.49356L9.52805 8.4927C10.1286 8.24701 10.5168 7.60753 10.3658 6.89055L10.365 6.8865C10.2586 6.36783 9.83144 5.94067 9.31277 5.83427L9.30871 5.83343Z" fill="#B9A4D6"/><path d="M9.79908 12.7658C9.79908 12.3237 9.44074 11.9654 8.99871 11.9654C8.55668 11.9654 8.19834 12.3237 8.19834 12.7658V13.2994C8.19834 13.7414 8.55668 14.0997 8.99871 14.0997C9.44074 14.0997 9.79908 13.7414 9.79908 13.2994Z" fill="#B9A4D6"/></svg><span>Outros canais atendimento</span><svg class="sidebar-chevron" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="m2 1 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1)"/></svg></a></li>
+            </ul>
+          </section>
+          <section class="sidebar-section">
+            <h3 class="sidebar-section-title">Políticas</h3>
+            <ul class="sidebar-list">
+              <li><a href="https://www.mevo.com.br/privacidade" class="sidebar-link" target="_blank" rel="noopener"><svg class="sidebar-icon" viewBox="0 0 23 24" fill="none" aria-hidden="true"><path d="M11.244 1.878v20.714s7.843-2.673 8.982-9.257l.354-7.54s.332-1.774-1.797-2.354c-2.129-.58-4.392-1.273-7.532-1.556l-.007-.007Z" fill="#B9A4D6"/><path fill-rule="evenodd" clip-rule="evenodd" d="M14.536 3.46a12.497 12.497 0 0 0-6.59 0l-3.94 1.075a1.297 1.297 0 0 0-.956 1.254v4.575a11.53 11.53 0 0 0 8.19 11.04 11.53 11.53 0 0 0 8.19-11.04V5.79a1.303 1.303 0 0 0-.955-1.254l-3.94-1.075Zm-3.669 20.213c.116.04.24.061.37.061h.007c.129 0 .253-.021.37-.061a13.813 13.813 0 0 0 10.1-13.309V5.79a3.586 3.586 0 0 0-2.637-3.457l-3.94-1.075a14.782 14.782 0 0 0-7.794 0L3.404 2.332A3.58 3.58 0 0 0 .767 5.789v4.575a13.813 13.813 0 0 0 10.1 13.309Z" fill="#3D0E6B"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16.012 7.846a1.142 1.142 0 0 1 0 1.614l-4.682 4.682a1.142 1.142 0 0 1-1.616 0l-3.246-3.254a1.142 1.142 0 1 1 1.617-1.613l2.438 2.444 3.874-3.873a1.142 1.142 0 0 1 1.615 0Z" fill="#3D0E6B"/></svg><span>Privacidade</span><svg class="sidebar-chevron" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="m2 1 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1)"/></svg></a></li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+      <div class="top-content">
+        <div class="duvidas">
+          <p>Em caso de dúvidas, acesse o passo a passo de</p>
+          <a href="#howto-atestado" class="help-link" data-open-howto>“Como usar meu atestado?”</a>
+        </div>
+        <div class="codigo-content">
+          <div class="codigo">
+            <p>Código da Receita</p>
+            <div>M7WSNL4</div>
+          </div>
+          <button class="bt-docs">
+            Ver documentos
+          </button>
+        </div>
+      </div>
+      <div class="links">
+        <a href="prescricao.html">Receita</a>
+        <a href="atestado-medico.html">Atestado</a>
+      </div>
+        <div class="content" id="documento-atestado">
+          <div>
+            <h3>04 de dezembro de 2026</h3>
+            <p>
+              Esteve sob meus cuidados profissionais no dia 04/12/2026 e deverá permanecer em repouso relativo a partir de hoje (04/12/2026) por 01 dias.
+            </p>
+          </div>
+          <div class="observacao">
+            <h3>Observação</h3>
+            <p>
+              Este atestado foi emitido pela Help Global Brazil, inscrita no CNPJ sob o número: 51.335.756/0001-22 e CRM-PJ sob o número: 3652/RN e assinado por meio de certificado digital com validade jurídica em todo território brasileiro pela Lei 14.510/22. IMPORTANTE: Para garantir sua autenticidade e validade, o documento deve conter QR Code legível e não apresentar qualquer tipo de rasura ou alteração. Em caso de dúvida, baixa qualidade de visualização, ausência de QR Code ou suspeita de modificação, entre em contato imediatamente com os canais oficiais da plataforma para verificação da autenticidade: WhatsApp: (11) 93946-3427 E-mail: sac@helpglobalbrazil
+            </p>
+          </div>
+        </div>
+        <button class="bt-download baixar-atestado" type="button">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 12 4-4m-4 4-4-4"></path><path d="M5 17v3h14v-3"></path><path d="M19 10.5a4.5 4.5 0 0 0-4.5-4.5 5.5 5.5 0 0 0-10.4 2A4 4 0 0 0 5 16"></path></svg>
+          <span>Baixar atestado</span>
+        </button>
+        <button class="bt-como-usar" type="button" data-open-howto>
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.2"></circle><path d="M6.6 6.1a1.5 1.5 0 1 1 2.5 1.1c-.7.6-1.1.8-1.1 1.7M8 11.3v.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path></svg>
+          <span>Como usar meu atestado médico?</span>
+        </button>
+
+        <div class="howto-overlay" id="howto-atestado" aria-hidden="true">
+          <section class="howto-dialog" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+            <button class="howto-close" type="button" aria-label="Fechar">×</button>
+            <h2 id="howto-title">Como usar meu Atestado Médico?</h2>
+            <ol>
+              <li>Clique em compartilhar Atestado Médico;</li>
+              <li>Confirme o código de acesso de 4 dígitos que foi enviado junto da sua receita;</li>
+              <li>Compartilhe com quem precisar, via WhatsApp, e-mail ou então baixe o PDF.</li>
+            </ol>
+            <p>Em caso de dúvidas, realize a validação do documento em: <a href="https://validar.iti.gov.br/" target="_blank" rel="noopener">www.validar.iti.gov.br</a></p>
+            <button class="howto-share" type="button" data-download-demo>Compartilhar Atestado Médico</button>
+          </section>
+        </div>
+
+        <!-- Modal Ver Documentos (Receita + Atestado) -->
+        <div class="modal-overlay" id="modal-docs" aria-hidden="true">
+          <div class="modal-container">
+            <button class="modal-close" aria-label="Fechar">×</button>
+            <div class="modal-content">
+              <h2 class="modal-title">Documentos</h2>
+              <p class="modal-intro">
+                Lembre-se que sua receita digital é válida e deve ser aceita em qualquer farmácia do Brasil.
+              </p>
+
+              <div class="doc-section">
+                <div class="doc-header">
+                  <span class="doc-label">Código da Receita</span>
+                  <span class="doc-sub">Utilize para validar na farmácia.</span>
+                </div>
+                <div class="doc-code-row">
+                  <span class="doc-code-value" data-code="M7WSNL4">M7WSNL4</span>
+                  <button class="doc-btn-icon" aria-label="Copiar código da receita" data-code="M7WSNL4" data-type="receita">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                  <button class="doc-btn-icon" aria-label="Visualizar receita" data-type="receita">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="doc-section">
+                <div class="doc-header">
+                  <span class="doc-label">Atestado</span>
+                  <span class="doc-sub">Compartilhe seu atestado médico.</span>
+                </div>
+                <div class="doc-code-row">
+                  <span class="doc-code-value" data-code="M7WSNL4">M7WSNL4</span>
+                  <button class="doc-btn-icon" aria-label="Copiar código do atestado" data-code="M7WSNL4" data-type="atestado">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                  <button class="doc-btn-icon" aria-label="Visualizar atestado" data-type="atestado">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button class="modal-btn-voltar">Voltar para a receita</button>
+            </div>
+          </div>
+        </div>
+    </div>
+    <script src="../scripts.js"></script>
+</body>
+</html>
