@@ -1,9 +1,19 @@
-{
-    "$schema":"https://openapi.vercel.sh/vercel.json",
-    "cleanUrls":true,
-    "rewrites":[{
-        "source":"/",
-        "destination":"/atestado-medico"
-    }]
 
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Y7WANL4/atestado-medico"
+    },
+    {
+      "source": "/Y7WANL4/atestado-medico",
+      "destination": "/atestado-medico"
+    },
+    {
+      "source": "/Y7WANL4/prescricao",
+      "destination": "/prescricao"
+    }
+  ]
 }
