@@ -2,7 +2,7 @@
     "$schema":"https://openapi.vercel.sh/vercel.json",
     "cleanUrls":true,
     "rewrites":[{
-        "soucer":"/",
+        "source":"/",
         "destiation":"/atestado-medico"
     }]
 
