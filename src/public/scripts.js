@@ -351,6 +351,7 @@ function initModalDocs() {
   if (voltarBtn) voltarBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     closeModal();
+    window.location.href = 'prescricao.html';
   });
 
   // Fecha ao clicar no backdrop (fora do container)
@@ -365,67 +366,11 @@ function initModalDocs() {
     }
   });
 
-  // Copiar código para a área de transferência (botão de cópia - ícone de clipboard)
-  modal.querySelectorAll('.doc-btn-icon[data-code]').forEach((copyBtn) => {
-    copyBtn.addEventListener('click', async (e) => {
+  modal.querySelectorAll('[data-doc-action]').forEach((actionBtn) => {
+    actionBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const code = copyBtn.getAttribute('data-code');
-      try {
-        await navigator.clipboard.writeText(code);
-        copyBtn.classList.add('copied');
-        const svg = copyBtn.querySelector('svg');
-        if (svg) svg.style.display = 'none';
-        const check = document.createElement('span');
-        check.textContent = '✓';
-        check.style.fontSize = '14px';
-        check.style.fontWeight = '700';
-        check.style.color = '#5CD17E';
-        copyBtn.appendChild(check);
-        setTimeout(() => {
-          copyBtn.classList.remove('copied');
-          if (svg) svg.style.display = '';
-          if (check) copyBtn.removeChild(check);
-        }, 1500);
-      } catch (err) {
-        // fallback para navegadores antigos
-        const textArea = document.createElement('textarea');
-        textArea.value = code;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-        copyBtn.classList.add('copied');
-        const svg = copyBtn.querySelector('svg');
-        if (svg) svg.style.display = 'none';
-        const check = document.createElement('span');
-        check.textContent = '✓';
-        check.style.fontSize = '14px';
-        check.style.fontWeight = '700';
-        check.style.color = '#5CD17E';
-        copyBtn.appendChild(check);
-        setTimeout(() => {
-          copyBtn.classList.remove('copied');
-          if (svg) svg.style.display = '';
-          if (check) copyBtn.removeChild(check);
-        }, 1500);
-      }
-    });
-  });
-
-  // Botões de visualizar abrem o documento correspondente.
-  modal.querySelectorAll('.doc-btn-icon:not([data-code])').forEach((viewBtn) => {
-    viewBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const type = viewBtn.getAttribute('data-type');
       closeModal();
-      if (type === 'receita') {
-        window.location.href = 'prescricao.html';
-      } else if (type === 'atestado') {
-        document.getElementById('documento-atestado')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      document.querySelector('.baixar-atestado')?.click();
     });
   });
 }
