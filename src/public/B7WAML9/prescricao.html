@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9f3ff">
+  <title>Solicitação de Exames | Mevo Pacientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; font-family: Onest, Arial, sans-serif; color: #28242d; }
+    body { background: #fff; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: 100%; max-width: 520px; min-height: 100vh; margin: 0 auto; border-left: 1px solid #f2edf3; border-right: 1px solid #f2edf3; background: white; padding-bottom: 30px; }
+    .top { background: #f9f3ff; padding: 19px 16px 20px; }
+    .brand { height: 29px; display: flex; align-items: center; }
+    .brand a { color: #3d0e6b; display: inline-flex; gap: 8px; align-items: center; text-decoration: none; font-size: 20px; font-weight: 800; letter-spacing: -.6px; }
+    .back { font-size: 24px; line-height: 1; font-weight: 400; margin-top: -3px; }
+    .intro { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 15px 0 25px; }
+    .intro p { font-size: 12px; line-height: 19px; margin: 0; max-width: 350px; }
+    .qr-wrap { width: 66px; height: 73px; flex: 0 0 66px; position: relative; }
+    .qr-wrap img { width: 66px; height: 73px; object-fit: contain; }
+    .zoom { position: absolute; right: 1px; bottom: 7px; background: #f2f2f2; border-radius: 50%; width: 27px; height: 27px; display: grid; place-items: center; color: #777; font-size: 17px; }
+    .code-row { height: 43px; padding: 0 12px; display: flex; align-items: center; gap: 12px; background: white; border: 1px solid #e9e1ee; border-radius: 4px; }
+    .code { color: #3d0e6b; font-weight: 800; font-size: 18px; flex: 1; }
+    .pill { border: 0; border-radius: 999px; font-size: 12px; font-weight: 700; padding: 6px 15px; white-space: nowrap; }
+    .pill.primary { color: white; background: #40106e; }
+    .pill.soft { color: #3d0e6b; background: #f3e7ff; }
+    .tabs { display: flex; align-items: center; height: 50px; border-bottom: 1px solid #f0edf1; }
+    .tab { height: 50px; display: inline-flex; align-items: center; border: 0; background: white; padding: 0 16px; color: #a095a8; font-weight: 700; font-size: 14px; }
+    .tab.active { color: #3d0e6b; border-bottom: 3px solid #3d0e6b; }
+    .medicines { padding: 0 20px; }
+    .medicine { padding: 24px 0 16px; position: relative; }
+    .medicine h2 { font-size: 14px; line-height: 20px; font-weight: 700; margin: 0 0 4px; }
+    .dosage { color: #3d0e6b; font-family: Onest, sans-serif; font-size: 12px; font-weight: 600; line-height: 1.5; margin: 0 0 13px; }
+    .quantity { margin: 0; font-size: 12px; color: #777; line-height: 18px; }
+    .price { position: absolute; right: 0; top: 87px; width: fit-content; height: 26px; color: #3d0e6b; background: #f1ddff; border: 0; border-radius: 30px; padding: 0 16px; font-family: Onest, Arial, sans-serif; font-size: 14px; font-weight: 700; box-shadow: 0 3px 8px #3d0e6b18; }
+    .saving { position: absolute; top: 138px; left: 0; right: 0; height: 28px; border-radius: 7px; background: #ceffdf; color: #3d0e6b; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; }
+    .guidance { padding: 20px 0 28px; border-top: 1px solid #f0edf1; }
+    .guidance h2 { color: #3d0e6b; font-size: 14px; margin: 0 0 12px; }
+    .guidance p { font-size: 13px; line-height: 20px; margin: 0 0 8px; color: #535154; }
+    .shop-promo { padding: 20px 16px 4px; }
+    .shop-promo h2 { color: #3d0e6b; font-size: 15px; margin: 0 0 6px; }
+    .shop-promo p { font-size: 12px; line-height: 18px; margin: 0; color: #655e69; }
+    .bottom { position: fixed; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; min-height: 108px; background: #fff; border-top: 1px solid #e8e3e9; padding: 23px 52px 10px; box-shadow: 0 -5px 20px #2510330a; }
+    .bottom-button { width: 100%; height: 58px; border: 0; border-radius: 40px; color: white; background: #431073; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 12px #f8f6fa, 0 3px 12px #3d0e6b22; position: relative; }
+    .cart { position: absolute; left: 22px; top: 18px; font-size: 19px; }
+    .next { position: absolute; right: 18px; top: 18px; height: 21px; width: 21px; display: grid; place-items: center; border-radius: 50%; color: #431073; background: white; font-size: 17px; line-height: 1; }
+    .disclaimer { text-align: center; color: #777; font-size: 10px; line-height: 14px; margin: 9px 0 0; }
+    .disclaimer a { color: #3d0e6b; font-weight: 700; }
+    @media (max-width: 380px) { .top { padding-left: 12px; padding-right: 12px; } .code-row { gap: 5px; padding: 0 6px; } .code { font-size: 16px; min-width: 0; } .pill { padding: 6px 6px; font-size: 10px; } .medicines { padding: 0 16px; } .medicine h2 { max-width: calc(100% - 4px); } .bottom { padding-left: 24px; padding-right: 24px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="top" aria-label="Dados da solicitação de exames">
+      <div class="brand"><a href="atestado-medico.html" aria-label="Voltar para Mevo"><span class="back" aria-hidden="true">‹</span><span>mevo</span></a></div>
+      <div class="intro">
+        <p>Sua solicitação de exames foi emitida digitalmente.<br>Apresente o documento ao laboratório de sua preferência.</p>
+        <div class="qr-wrap"><img src="../qrcode-B7WAML9.jpeg" alt="QR Code da solicitação de exames"><span class="zoom" aria-hidden="true">⌕</span></div>
+      </div>
+      <div class="code-row"><span class="code">B7WAML9</span><button class="pill primary" type="button">Solicitação digital</button></div>
+    </section>
+    <nav class="tabs" aria-label="Documentos"><a class="tab active" href="prescricao.html" aria-current="page" style="text-decoration:none">Solicitação de exames</a><a class="tab" href="atestado-medico.html" style="text-decoration:none">Atestado</a></nav>
+    <section class="medicines" aria-label="Exames laboratoriais solicitados">
+      <p style="font-size:12px;color:#777;margin:22px 0 0">11/12/2026</p>
+      <h2 style="font-size:16px;line-height:22px;margin:8px 0 0;color:#3d0e6b">Exames laboratoriais para avaliação da tireoide</h2>
+      <article class="medicine"><h2>1. TSH ultrassensível</h2><p class="dosage">Avaliação da função tireoidiana e investigação de alterações hormonais.</p></article>
+      <article class="medicine"><h2>2. T4 livre</h2><p class="dosage">Avaliação dos níveis de hormônio tireoidiano circulante.</p></article>
+      <article class="medicine"><h2>3. Anticorpos antitireoperoxidase (Anti-TPO)</h2><p class="dosage">Investigação de alterações autoimunes da tireoide, especialmente da tireoidite de Hashimoto.</p></article>
+      <section class="guidance" aria-label="Orientações gerais"><h2>Orientações gerais:</h2><p>Retornar para avaliação dos resultados e definição da conduta terapêutica.</p></section>
+    </section>
+  </main>
+</body>
+</html>

@@ -148,6 +148,7 @@ function initDemoDownloads() {
   const modal = document.getElementById('download-atestado');
   const codeInputs = [...(modal?.querySelectorAll('.access-code input') || [])];
   const confirmBtn = modal?.querySelector('.download-confirm');
+  const downloadButton = document.querySelector('.baixar-atestado');
 
   function closeModal() {
     modal?.classList.remove('open');
@@ -194,8 +195,8 @@ function initDemoDownloads() {
     if (!code) return;
 
     const downloadLink = document.createElement('a');
-    downloadLink.href = '../atestado%20tarcila%2004.12.pdf';
-    downloadLink.download = 'atestado tarcila 04.12.pdf';
+    downloadLink.href = downloadButton?.dataset.downloadUrl || '../atestado%20tarcila%2004.12.pdf';
+    downloadLink.download = downloadButton?.dataset.downloadName || 'atestado tarcila 04.12.pdf';
     document.body.appendChild(downloadLink);
     downloadLink.click();
     downloadLink.remove();
@@ -370,6 +371,10 @@ function initModalDocs() {
     actionBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       closeModal();
+      if (actionBtn.dataset.type === 'solicitacao') {
+        window.location.href = 'prescricao.html';
+        return;
+      }
       document.querySelector('.baixar-atestado')?.click();
     });
   });
